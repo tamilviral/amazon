@@ -191,7 +191,8 @@
                 Ama<span>zon</span> Admin
             </div>
             <ul class="sidebar-menu">
-                <li><button class="sidebar-btn active" onclick="switchAdminTab('offerApplicantsTab', this)">👥 Offer Applicants</button></li>
+                <li><button class="sidebar-btn active" onclick="switchAdminTab('tempEntriesTab', this)">⏳ Temporary Entries</button></li>
+                <li><button class="sidebar-btn" onclick="switchAdminTab('offerApplicantsTab', this)">👥 Offer Applicants</button></li>
                 <li><button class="sidebar-btn" onclick="switchAdminTab('permEntriesTab', this)">✅ Permanent Entries</button></li>
                 <li><button class="sidebar-btn" onclick="switchAdminTab('historyTab', this)">📜 Master Entry History</button></li>
                 <li><button class="sidebar-btn" onclick="switchAdminTab('drawTab', this)">🎁 Draw Winner</button></li>
@@ -253,7 +254,7 @@
             </div>
 
             <!-- Offer Applicants Pane -->
-            <div id="offerApplicantsTab" class="admin-pane active">
+            <div id="offerApplicantsTab" class="admin-pane">
                 <section class="card">
                     <div class="admin-header">
                         <h2>👥 Offer Applicants</h2>
@@ -279,7 +280,44 @@
                 </section>
             </div>
 
-
+            <!-- Temporary Entries Pane -->
+            <div id="tempEntriesTab" class="admin-pane active">
+                <section class="card">
+                    <div class="admin-header">
+                        <h2>Temporary Entries (Pending)</h2>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <div id="bulkActions" style="display: none; align-items: center; gap: 5px; background: #f8f9fa; padding: 5px 10px; border-radius: 6px; border: 1px solid #ddd;">
+                                <span style="font-size: 14px; font-weight: bold; margin-right: 5px;"><span id="selectedCount">0</span> Selected:</span>
+                                <button class="btn" onclick="bulkApprove()" style="padding: 6px 12px; font-size: 13px; background: var(--success); color: white; width: auto;">Approve</button>
+                                <button class="btn" onclick="bulkReject()" style="padding: 6px 12px; font-size: 13px; background: var(--danger); color: white; width: auto;">Reject</button>
+                                <button class="btn" onclick="bulkDelete()" style="padding: 6px 12px; font-size: 13px; background: #555; color: white; width: auto;">Delete</button>
+                            </div>
+                            <button class="btn btn-danger" onclick="clearEntries()" style="color: white !important; width: auto;">Clear All Entries</button>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table id="tempEntriesTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px; text-align: center;"><input type="checkbox" id="selectAllTemp" onchange="toggleSelectAllTemp(this)"></th>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Location & Device</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tempEntriesBody">
+                                <!-- Temporary Entries will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
 
             <!-- Permanent Entries Pane -->
             <div id="permEntriesTab" class="admin-pane">
