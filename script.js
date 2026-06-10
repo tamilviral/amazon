@@ -329,8 +329,8 @@ if (entryForm) {
         const emailInput = document.getElementById('email').value.trim();
         const mobileInput = document.getElementById('mobile').value.trim();
 
-        const isDuplicate = tempEntries.some(u => (u.email === emailInput || u.mobile === mobileInput || u.ipAddress === currentIp || (u.deviceName === deviceName && deviceName !== "Unknown" && deviceName !== "Other")) && u.gameId === globalOfferId) ||
-            permEntries.some(u => (u.email === emailInput || u.mobile === mobileInput || u.ipAddress === currentIp || (u.deviceName === deviceName && deviceName !== "Unknown" && deviceName !== "Other")) && u.gameId === globalOfferId);
+        const isDuplicate = tempEntries.some(u => ((emailInput && u.email === emailInput) || u.mobile === mobileInput || u.ipAddress === currentIp || (u.deviceName === deviceName && deviceName !== "Unknown" && deviceName !== "Other")) && u.gameId === globalOfferId) ||
+            permEntries.some(u => ((emailInput && u.email === emailInput) || u.mobile === mobileInput || u.ipAddress === currentIp || (u.deviceName === deviceName && deviceName !== "Unknown" && deviceName !== "Other")) && u.gameId === globalOfferId);
 
         if (isDuplicate) {
             Swal.fire('Error', "An entry with this Email, Mobile Number, or Device/IP already exists for this offer! Please use the 'Check Status (Login)' tab.", 'error');
