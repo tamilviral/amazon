@@ -2208,21 +2208,13 @@ function spinToWin() {
     setTimeout(() => {
         Swal.fire({
             title: '🎉 You Won!',
-            text: 'Congratulations! You have successfully unlocked the ₹1 lucky draw entry. Please fill out the form below to claim your spot.',
+            text: 'வாழ்த்துக்கள்! நீங்கள் வெற்றிகரமாக ₹1 அதிர்ஷ்ட குலுக்கல் வாய்ப்பை வென்றுள்ளீர்கள். உங்கள் இடத்தை உறுதி செய்ய படிவத்தை நிரப்பவும்.',
             icon: 'success',
             confirmButtonText: 'Fill Form',
             confirmButtonColor: 'var(--primary-color)'
         }).then(() => {
-            // Unlock form
-            const lockedMsg = document.getElementById('lockedFormMessage');
-            const form = document.getElementById('entryForm');
-
-            if (lockedMsg) lockedMsg.style.display = 'none';
-            if (form) {
-                form.style.display = 'block';
-                // Scroll down to the form
-                form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            // Navigate to the new registration window
+            window.location.href = 'register.html';
         });
     }, 4200);
 }
