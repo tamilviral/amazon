@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Promo</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <!-- SheetJS for Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+    <script>checkAdminAuth();</script>
+    <style>
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        /* Admin Panel Custom Font Colors */
+        body {
+            color: #2c3e50; /* Darker blue-grey for main text */
+        }
+        h2 {
+            color: #1a365d !important; /* Navy blue for headers */
+        }
+        table th {
+            background-color: #1a365d !important; /* Navy blue table header */
+            color: #ffffff !important; /* White text for table header */
+        }
+        table td {
+            color: #2d3748; /* Deep slate for table data */
+            font-weight: 500;
+        }
+        .btn-danger {
+            background-color: var(--danger);
+            width: auto;
+            padding: 8px 16px;
+            color: white !important;
+        }
+        .btn-danger:hover {
+            background-color: #a00a2d;
+        }
+
+        /* Draw Game Styles */
+        .draw-container {
+            text-align: center;
+            padding: 40px 20px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .slot-machine {
+            background: #111;
+            padding: 30px;
+            border-radius: 16px;
+            display: inline-block;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            border: 4px solid #333;
+        }
+        .slot-display {
+            background: #fff;
+            color: #000;
+            font-size: 48px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            padding: 10px 30px;
+            border-radius: 8px;
+            letter-spacing: 4px;
+            min-width: 300px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.1s;
+        }
+        .flashing {
+            animation: flashBg 0.1s infinite alternate;
+        }
+        @keyframes flashBg {
+            0% { background: #fff; color: #000; }
+            100% { background: #f0f0f0; color: #333; }
+        }
+        .winner-card {
+            display: none;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(255, 153, 0, 0.3);
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+            border: 2px solid var(--primary-color);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .winner-card h3 {
+            color: var(--primary-color);
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .data-row {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        .data-label {
+            font-weight: 600;
+            color: var(--secondary-color);
+            display: inline-block;
+            width: 80px;
+        }
+        .data-value {
+            color: #555;
+            font-family: monospace;
+            background: #f4f4f4;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        /* Dropdown Styles */
+        .action-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .action-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #f9f9f9;
+            min-width: 100px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 10;
+            border-radius: 4px;
+            overflow: hidden;
+            text-align: left;
+        }
+        .action-dropdown-content a {
+            color: #333;
+            padding: 8px 12px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+        }
+        .action-dropdown-content a:hover {
+            background-color: #e9ecef;
+        }
+        .action-dropdown:hover .action-dropdown-content {
+            display: block;
+        }
+        .action-btn {
+            background-color: var(--primary-color);
+            color: #111;
+            padding: 6px 12px;
+            font-size: 13px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Wrapper -->
+    <div id="adminLoginWrapper" class="container" style="display: none; justify-content: center; align-items: center; min-height: 100vh;">
+        <div class="form-section" style="width: 100%; max-width: 400px; padding: 40px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+            <h2 style="text-align: center; margin-bottom: 20px;">Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" required placeholder="Enter username" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required placeholder="Enter password" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <p id="loginError" style="color: var(--danger); font-size: 14px; margin-bottom: 15px; display: none;">Invalid credentials.</p>
+                <button type="submit" class="btn" style="width: 100%;">Login to Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Wrapper -->
+    <div id="adminDashboardWrapper" class="admin-layout" style="display: none;">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                Ama<span>zon</span> Admin
+            </div>
+            <ul class="sidebar-menu">
+                <li><button class="sidebar-btn active" onclick="switchAdminTab('tempEntriesTab', this)">⏳ Temporary Entries</button></li>
+                <li><button class="sidebar-btn" onclick="switchAdminTab('offerApplicantsTab', this)">👥 Offer Applicants</button></li>
+                <li><button class="sidebar-btn" onclick="switchAdminTab('permEntriesTab', this)">✅ Permanent Entries</button></li>
+                <li><button class="sidebar-btn" onclick="switchAdminTab('historyTab', this)">📜 Master Entry History</button></li>
+                <li><button class="sidebar-btn" onclick="switchAdminTab('drawTab', this)">🎁 Draw Winner</button></li>
+                <li><button class="sidebar-btn" onclick="switchAdminTab('userSearchTab', this)">🔍 Search User</button></li>
+                <li><button class="sidebar-btn" onclick="switchAdminTab('settingsTab', this)">⚙️ Settings</button></li>
+                <li><button class="sidebar-btn" onclick="openPasswordModal()">🔑 Change Credentials</button></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="sidebar-btn" onclick="adminLogout()" style="color: #ff6b6b;">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            <!-- Draw Winner Pane -->
+            <div id="drawTab" class="admin-pane">
+                <div class="draw-container" style="padding: 30px; background: #fff; border-radius: 12px; border: 2px solid var(--primary-color);">
+                    <h1 style="margin-bottom: 10px; color: var(--secondary-color);">Select the Lucky Winner</h1>
+                    <p style="margin-bottom: 20px; color: #666;">Press the button to randomly draw a winning ID from all registered entries.</p>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label for="drawGameSelect" style="font-weight: bold; display: block; margin-bottom: 8px;">Select Game ID:</label>
+                        <select id="drawGameSelect" onchange="checkSelectedDrawState()" style="padding: 10px; border-radius: 6px; border: 1px solid #ccc; width: 100%; max-width: 300px; font-size: 16px;">
+                            <option value="">Loading Games...</option>
+                        </select>
+                    </div>
+
+                    <div class="slot-machine">
+                        <div class="slot-display" id="slotDisplay">USR-000000</div>
+                    </div>
+                    <br>
+                    <button class="btn" id="startDrawBtn" style="font-size: 20px; padding: 15px 40px; max-width: 300px;" onclick="startDraw()">Draw Winner</button>
+                    <button class="btn" id="resetDrawBtn" style="font-size: 16px; padding: 10px 20px; max-width: 200px; display: none; margin-left: 10px; background-color: var(--danger);" onclick="resetDraw()">Reset Game</button>
+
+                    <div class="winner-card" id="winnerCard" style="margin-top: 40px;">
+                        <h3>🎉 WINNER 🎉</h3>
+                        <div class="data-row">
+                            <span class="data-label">Game ID:</span>
+                            <span class="data-value" id="winGameId"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">Winner ID:</span>
+                            <span class="data-value" id="winId"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">Name:</span>
+                            <span class="data-value" id="winName"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">Mobile:</span>
+                            <span class="data-value" id="winMobile"></span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">Address:</span>
+                            <span class="data-value" id="winAddress"></span>
+                        </div>
+                        <p style="margin-top: 20px; font-size: 12px; color: #888; text-align: center;">Sensitive data is masked on public profiles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer Applicants Pane -->
+            <div id="offerApplicantsTab" class="admin-pane">
+                <section class="card">
+                    <div class="admin-header">
+                        <h2>👥 Offer Applicants</h2>
+                        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                            <div id="bulkActionsApplicants" style="display: none; align-items: center; gap: 5px; background: #f8f9fa; padding: 5px 10px; border-radius: 6px; border: 1px solid #ddd;">
+                                <span style="font-size: 14px; font-weight: bold; margin-right: 5px;"><span id="selectedCountApplicants">0</span> Selected:</span>
+                                <button class="btn" onclick="bulkApproveApplicants()" style="padding: 6px 12px; font-size: 13px; background: var(--success); color: white; width: auto;">Approve</button>
+                                <button class="btn" onclick="bulkRejectApplicants()" style="padding: 6px 12px; font-size: 13px; background: var(--danger); color: white; width: auto;">Reject</button>
+                                <button class="btn" onclick="bulkRevokeApplicants()" style="padding: 6px 12px; font-size: 13px; background: var(--secondary-color); color: white; width: auto;">Revoke</button>
+                                <button class="btn" onclick="bulkDeleteApplicants()" style="padding: 6px 12px; font-size: 13px; background: #555; color: white; width: auto;">Delete</button>
+                            </div>
+                            <label style="display: flex; align-items: center; gap: 5px; font-size: 14px; margin-right: 10px; cursor: pointer; font-weight: bold;">
+                                <input type="checkbox" id="selectAllApplicants" onchange="toggleSelectAllApplicants(this)" style="width: 18px; height: 18px; cursor: pointer;"> Select All
+                            </label>
+                            <span id="applicantCountBadge" style="background: var(--primary-color); color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: 700;">0 Total</span>
+                            <input type="text" id="searchApplicantInput" placeholder="Search applicants..." oninput="renderOfferApplicants()" style="padding: 8px 14px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; width: 250px;">
+                            <button class="btn btn-danger" onclick="clearEntries()" style="color: white !important; width: auto;">Clear All</button>
+                        </div>
+                    </div>
+                    <div id="applicantsList" style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                        <!-- Applicant cards loaded here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Temporary Entries Pane -->
+            <div id="tempEntriesTab" class="admin-pane active">
+                <section class="card">
+                    <div class="admin-header">
+                        <h2>Temporary Entries (Pending)</h2>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <div id="bulkActions" style="display: none; align-items: center; gap: 5px; background: #f8f9fa; padding: 5px 10px; border-radius: 6px; border: 1px solid #ddd;">
+                                <span style="font-size: 14px; font-weight: bold; margin-right: 5px;"><span id="selectedCount">0</span> Selected:</span>
+                                <button class="btn" onclick="bulkApprove()" style="padding: 6px 12px; font-size: 13px; background: var(--success); color: white; width: auto;">Approve</button>
+                                <button class="btn" onclick="bulkReject()" style="padding: 6px 12px; font-size: 13px; background: var(--danger); color: white; width: auto;">Reject</button>
+                                <button class="btn" onclick="bulkDelete()" style="padding: 6px 12px; font-size: 13px; background: #555; color: white; width: auto;">Delete</button>
+                            </div>
+                            <button class="btn btn-danger" onclick="clearEntries()" style="color: white !important; width: auto;">Clear All Entries</button>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x: auto;">
+                        <table id="tempEntriesTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px; text-align: center;"><input type="checkbox" id="selectAllTemp" onchange="toggleSelectAllTemp(this)"></th>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Location & Device</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tempEntriesBody">
+                                <!-- Temporary Entries will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Permanent Entries Pane -->
+            <div id="permEntriesTab" class="admin-pane">
+                <section class="card">
+                    <div class="admin-header">
+                        <h2>Permanent Entries (Success)</h2>
+                        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                            <button class="btn" onclick="exportPermEntriesToExcel()" style="padding: 6px 12px; font-size: 13px; background: #217346; color: white; width: auto;">📥 Export Excel</button>
+                            <label for="excelFileInput" class="btn" style="padding: 6px 12px; font-size: 13px; background: #217346; color: white; cursor: pointer; margin: 0; width: auto; display: inline-block;">📤 Import Excel</label>
+                            <input type="file" id="excelFileInput" accept=".xlsx, .xls" style="display: none;" onchange="importPermEntriesFromExcel(event)">
+                            
+                            <div id="bulkActionsPerm" style="display: none; align-items: center; gap: 5px; background: #f8f9fa; padding: 5px 10px; border-radius: 6px; border: 1px solid #ddd;">
+                                <span style="font-size: 14px; font-weight: bold; margin-right: 5px;"><span id="selectedCountPerm">0</span> Selected:</span>
+                                <button class="btn" onclick="bulkRevokePerm()" style="padding: 6px 12px; font-size: 13px; background: var(--secondary-color); color: white; width: auto;">Revoke to Pending</button>
+                                <button class="btn" onclick="bulkDeletePerm()" style="padding: 6px 12px; font-size: 13px; background: #555; color: white; width: auto;">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <input type="text" id="searchPermInput" placeholder="Search by name, email, mobile, or ID..." oninput="loadAdminEntries()" style="width: 100%; max-width: 400px; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                    
+                    <div style="overflow-x: auto;">
+                        <table id="permEntriesTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40px; text-align: center;"><input type="checkbox" id="selectAllPerm" onchange="toggleSelectAllPerm(this)"></th>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Mobile</th>
+                                    <th>Location & Device</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="permEntriesBody">
+                                <!-- Permanent Entries will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Master Entry History Pane -->
+            <div id="historyTab" class="admin-pane">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h1 style="color: var(--secondary-color);">Master Entry History</h1>
+                </div>
+                <p style="margin-bottom: 20px; color: #666;">This is a permanent record of all registrations across all offers. This data is not deleted when publishing new offers.</p>
+                <input type="text" id="searchHistoryInput" placeholder="Search by name, email, mobile, ID or offer..." oninput="renderHistoryTable()" style="width: 100%; max-width: 400px; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Location & Device</th>
+
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyEntriesBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- User Search Pane -->
+            <div id="userSearchTab" class="admin-pane">
+                <section class="card" style="max-width: 600px;">
+                    <h2 style="margin-bottom: 20px; color: var(--secondary-color);">Search User Details</h2>
+                    <p style="margin-bottom: 20px; color: #666; font-size: 14px;">Enter a user ID to find their full registration and payment details across the system.</p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="text" id="adminUserIdSearch" placeholder="Enter Full ID or USR-XXXXXX" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        <button class="btn" onclick="searchUserDetails()" style="width: auto; padding: 10px 20px;">Search</button>
+                    </div>
+                    <div id="searchUserResult" style="display: none; background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd;">
+                        <!-- Results populated via JS -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings Pane -->
+            <div id="settingsTab" class="admin-pane">
+                <!-- Platform Settings Removed (Moved to Offer Config) -->
+                <section class="card" style="max-width: 600px; margin-top: 30px;">
+                    <h2 style="margin-bottom: 20px; color: var(--secondary-color);">Offer Configuration</h2>
+                    <p style="margin-bottom: 20px; color: #666; font-size: 14px;">Publish a new offer to dynamically update the website.</p>
+                    <form id="offerConfigForm" onsubmit="publishNewOffer(event)">
+                        <div class="form-group">
+                            <label>Game ID / Offer ID</label>
+                            <input type="text" id="offerGameIdInput" required placeholder="e.g. GAME-101" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Offer Title</label>
+                            <input type="text" id="offerTitleInput" required placeholder="e.g. Win a MacBook Pro" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Offer Description</label>
+                            <textarea id="offerDescInput" required rows="2" placeholder="e.g. Random winner selected daily. Just pay ₹1 to enter!" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Max User Joins (Limit)</label>
+                            <input type="number" id="offerLimitInput" required min="1" placeholder="e.g. 100" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 25px;">
+                            <label>Offer Image URL</label>
+                            <input type="url" id="offerImageInput" required placeholder="https://..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <button type="submit" class="btn" style="width: auto; padding: 10px 20px; background: var(--primary-color); color: #111;">Publish New Offer</button>
+                    </form>
+                </section>
+
+                <section class="card" style="max-width: 800px; margin-top: 30px;">
+                    <h2 style="margin-bottom: 20px; color: var(--secondary-color);">Offer Publisher History</h2>
+                    <p style="margin-bottom: 20px; color: #666; font-size: 14px;">A complete history of all games and offers published.</p>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead>
+                                <tr>
+                                    <th style="padding: 10px;">Game ID</th>
+                                    <th style="padding: 10px;">Published On</th>
+                                    <th style="padding: 10px;">Offer Details</th>
+
+                                    <th style="padding: 10px;">Winner</th>
+                                    <th style="padding: 10px;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOfferHistoryBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Offer Modal -->
+    <div class="modal" id="editOfferModal">
+        <div class="modal-content" style="text-align: left; max-width: 500px;">
+            <h2 style="margin-bottom: 20px;">Edit Offer</h2>
+            <form id="editOfferForm" onsubmit="updateOffer(event)">
+                <input type="hidden" id="editOfferId">
+                <div class="form-group">
+                    <label>Offer Title</label>
+                    <input type="text" id="editOfferTitle" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div class="form-group">
+                    <label>Offer Description</label>
+                    <textarea id="editOfferDesc" required rows="2" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Offer Image URL</label>
+                    <input type="url" id="editOfferImage" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn">Update Offer</button>
+                    <button type="button" class="btn" style="background: #eee; color: #333;" onclick="closeEditOfferModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content" style="text-align: left; max-width: 500px;">
+            <h2 style="margin-bottom: 20px;">Edit Entry</h2>
+            <form id="editForm" onsubmit="updateEntry(event)">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="editName" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editEmail" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div class="form-group">
+                    <label>Mobile</label>
+                    <input type="tel" id="editMobile" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Address</label>
+                    <textarea id="editAddress" rows="3" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn">Update</button>
+                    <button type="button" class="btn" style="background: #eee; color: #333;" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Change Credentials Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content" style="text-align: left; max-width: 400px;">
+            <h2 style="margin-bottom: 20px;">Change Admin Credentials</h2>
+            <form id="passwordForm" onsubmit="changeAdminCredentials(event)">
+                <div class="form-group">
+                    <label>New Username</label>
+                    <input type="text" id="newUsername" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+                <p style="font-size: 14px; margin-bottom: 10px; color: #666;">Confirm your identity to make changes:</p>
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPassword" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <p id="passError" style="color: var(--danger); font-size: 14px; margin-bottom: 15px; display: none;">Current password is incorrect.</p>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn">Update Credentials</button>
+                    <button type="button" class="btn" style="background: #eee; color: #333;" onclick="closePasswordModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Reset Draw Confirmation Modal -->
+    <div class="modal" id="resetDrawModal">
+        <div class="modal-content" style="text-align: center; max-width: 400px;">
+            <h2 style="margin-bottom: 15px; color: var(--danger);">Reset Game?</h2>
+            <p style="margin-bottom: 25px; font-size: 16px;">Are you sure you want to reset the draw? This will clear the current winner and allow a new one to be picked.</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button type="button" class="btn btn-danger" onclick="confirmResetDraw()">Yes, Reset Game</button>
+                <button type="button" class="btn" style="background: #eee; color: #333;" onclick="closeResetDrawModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAdminAuth(); // <--- This decides what to show!
+            loadAdminEntries();
+            checkDrawState();
+            if(document.getElementById('regLimitInput')) {
+                document.getElementById('regLimitInput').value = getRegistrationLimit();
+            }
+        });
+    </script>
+</body>
+</html>

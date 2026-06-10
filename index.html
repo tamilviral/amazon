@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win an iPhone 17 - Exclusive Offer</title>
+    <meta name="description" content="Enter the lucky draw to win an all-new iPhone 17 for just ₹1!">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ====== INDEX PAGE EXCLUSIVE STYLES ====== */
+        body {
+            background: #0a0a0f;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-glow .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.35;
+            animation: orbFloat 12s ease-in-out infinite alternate;
+        }
+
+        .bg-glow .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: #f90;
+            top: -10%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .bg-glow .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #ff3366;
+            bottom: -15%;
+            right: -5%;
+            animation-delay: -4s;
+        }
+
+        .bg-glow .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: #6c5ce7;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -8s;
+        }
+
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(40px, -30px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.95);
+            }
+
+            100% {
+                transform: translate(30px, -10px) scale(1.05);
+            }
+        }
+
+        /* Header override */
+        header {
+            background: rgba(15, 15, 25, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 153, 0, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #fff;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        nav a:hover {
+            color: #f90;
+        }
+
+        .container {
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ====== HERO SECTION ====== */
+        .hero {
+            background: rgba(20, 20, 35, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 153, 0, 0.12);
+            border-radius: 24px;
+            padding: 60px 50px;
+            margin-bottom: 50px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.3), transparent 40%, transparent 60%, rgba(255, 51, 102, 0.2));
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderShimmer 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes borderShimmer {
+            0% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #ffffff 0%, #f90 50%, #ff3366 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% {
+                filter: brightness(1);
+            }
+
+            100% {
+                filter: brightness(1.2);
+            }
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.2), rgba(255, 51, 102, 0.15));
+            border: 1px solid rgba(255, 153, 0, 0.35);
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 28px;
+            font-weight: 800;
+            color: #f90;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            animation: priceShine 3s ease-in-out infinite;
+        }
+
+        @keyframes priceShine {
+            0% {
+                left: -100%;
+            }
+
+            50% {
+                left: 100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .hero-image {
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: 20px;
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 30px 60px rgba(255, 153, 0, 0.25));
+            animation: heroFloat 5s ease-in-out infinite;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @keyframes heroFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-12px) rotate(0.5deg);
+            }
+
+            75% {
+                transform: translateY(8px) rotate(-0.5deg);
+            }
+        }
+
+        /* ====== FORM SECTION ====== */
+        .form-section {
+            background: rgba(20, 20, 35, 0.6);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 650px;
+            margin: 0 auto 60px;
+            animation: formSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes formSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section h2 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        /* Tabs */
+        .tab-bar {
+            display: flex;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 32px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px 16px;
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: none;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f90, #ff6600);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(255, 153, 0, 0.35);
+            border-bottom: none;
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Limit banner */
+        #limitBanner {
+            border-radius: 12px;
+            border-left: none;
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            background: rgba(255, 153, 0, 0.08) !important;
+            color: #f90 !important;
+            padding: 14px 18px;
+            font-size: 14px;
+            animation: pulseBanner 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseBanner {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 rgba(255, 153, 0, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(255, 153, 0, 0.12);
+            }
+        }
+
+        /* Form fields */
+        .form-group label {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255, 153, 0, 0.5);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 4px rgba(255, 153, 0, 0.08);
+        }
+
+        /* Submit button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #f90 0%, #ff6600 50%, #ff3366 100%);
+            background-size: 200% 100%;
+            color: #fff;
+            box-shadow: 0 6px 30px rgba(255, 153, 0, 0.3);
+            animation: gradientMove 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientMove {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(255, 153, 0, 0.45);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-login {
+            display: block;
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            background: linear-gradient(135deg, #232f3e, #374151);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Login error */
+        #userLoginError {
+            background: rgba(204, 12, 57, 0.1);
+            border: 1px solid rgba(204, 12, 57, 0.2);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        /* ====== FEATURES STRIP ====== */
+        .features-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: rgba(20, 20, 35, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 30px 24px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 153, 0, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ====== COUNTDOWN / LIVE ====== */
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #ff3333;
+            border-radius: 50%;
+            animation: livePulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes livePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(255, 51, 51, 0);
+            }
+        }
+
+        .live-text {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #ff3333;
+        }
+
+        /* ====== PARTICLE DOTS ====== */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 153, 0, 0.4);
+            border-radius: 50%;
+            animation: particleDrift linear infinite;
+        }
+
+        @keyframes particleDrift {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* ====== MODAL OVERRIDE ====== */
+        .modal {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            color: #fff;
+            max-width: 420px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content h2 {
+            color: #fff;
+        }
+
+        .modal-content p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #f90;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 35px 25px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .price-tag {
+                font-size: 22px;
+                padding: 10px 20px;
+            }
+
+            .hero-image {
+                margin-top: 30px;
+            }
+
+            .form-section {
+                padding: 30px 22px;
+            }
+
+            .features-strip {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .feature-card {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="bg-glow">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <header>
+        <a href="index.html" class="logo">Ama<span>zon</span> Promo</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    <span class="live-text">Live Offer</span>
+                </div>
+                <h1 id="heroTitle">Win the all-new <br> iPhone 17</h1>
+                <p id="heroDesc">Random winner selected daily. Enter the lucky draw!</p>
+            </div>
+            <div class="hero-image" id="wheelContainer" style="margin-top: 20px;">
+                <div class="spin-wheel-wrap"
+                    style="position: relative; width: 320px; height: 320px; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+                    <!-- Pointer -->
+                    <div
+                        style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid var(--danger); z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+                    </div>
+                    <!-- Wheel -->
+                    <div id="spinWheel"
+                        style="width: 100%; height: 100%; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 25px rgba(255,153,0,0.6); overflow: hidden; position: relative; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); background: conic-gradient(#f90 0 60deg, #374151 60deg 120deg, #ff3366 120deg 180deg, #1e2430 180deg 240deg, #067d62 240deg 300deg, #cc0c39 300deg 360deg);">
+                        <div
+                            style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%) rotate(30deg); transform-origin: 50% 115px; color: #fff; font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; width: 80px; text-align: center;">
+                            Try<br>Again</div>
+                        <div
+                            style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%) rotate(90deg); transform-origin: 50% 115px; color: #fff; font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; width: 80px; text-align: center;">
+                            10%<br>Off</div>
+                        <div
+                            style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%) rotate(150deg); transform-origin: 50% 115px; color: #fff; font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; width: 80px; text-align: center;">
+                            Better<br>Luck</div>
+                        <div
+                            style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%) rotate(210deg); transform-origin: 50% 115px; color: #fff; font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; width: 80px; text-align: center;">
+                            Try<br>Again</div>
+                        <div
+                            style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%) rotate(270deg); transform-origin: 50% 115px; color: #fff; font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; width: 80px; text-align: center;">
+                            Entry<br>Unlock!</div>
+                        <div
+                            style="position: absolute; top: 15%; left: 50%; transform: translateX(-50%) rotate(330deg); transform-origin: 50% 115px; color: #fff; font-weight: bold; font-size: 14px; text-shadow: 1px 1px 2px #000; width: 80px; text-align: center;">
+                            Free<br>Spin</div>
+                    </div>
+                    <!-- Spin Button -->
+                    <button id="spinBtn" onclick="spinToWin()"
+                        style="position: absolute; width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #232f3e, #111); color: #fff; border: 4px solid var(--primary-color); font-weight: 800; font-size: 16px; cursor: pointer; z-index: 5; box-shadow: 0 0 15px rgba(0,0,0,0.6); transition: transform 0.2s;">SPIN</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Strip -->
+        <div class="features-strip">
+            <div class="feature-card">
+                <span class="feature-icon">🎰</span>
+                <h3>Random Draw</h3>
+                <p>Fair randomized winner selection. Everyone gets an equal chance.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚚</span>
+                <h3>Free Delivery</h3>
+                <p>Winner receives the product delivered to their doorstep for free.</p>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <section class="form-section">
+            <div class="tab-bar">
+                <button id="tabRegister" class="tab-btn active" onclick="switchTab('register')">New Entry</button>
+                <button id="tabLogin" class="tab-btn" onclick="switchTab('login')">Check Status</button>
+            </div>
+
+            <div id="lockedFormMessage"
+                style="text-align: center; padding: 40px 20px; border: 2px dashed rgba(255,153,0,0.4); border-radius: 12px; margin-bottom: 20px; background: rgba(255,153,0,0.05);">
+                <span style="font-size: 40px; display: block; margin-bottom: 15px;">🎰</span>
+                <h3 style="color: #fff; margin-bottom: 10px;">Form is Locked!</h3>
+                <p style="color: rgba(255,255,255,0.7); font-size: 15px;">Spin the lucky wheel above to win the
+                    opportunity to enter this lucky draw.</p>
+            </div>
+
+            <form id="entryForm" style="display: none;">
+                <h2>Enter Your Details</h2>
+                <div id="limitBanner" style="display: none; margin-bottom: 20px; font-weight: bold;">
+                    Hurry! Only <span id="spotsLeft">100</span> spots remaining!
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pincode</label>
+                    <input type="text" id="pincode" required placeholder="Enter 6-digit Pincode" pattern="[0-9]{6}" maxlength="6">
+                </div>
+                <div class="form-group" style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <div style="flex: 1;">
+                        <label for="district">District</label>
+                        <input type="text" id="district" required placeholder="District" readonly style="background: rgba(255,255,255,0.02); cursor: not-allowed; color: #aaa;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="taluk">Taluk</label>
+                        <input type="text" id="taluk" required placeholder="Taluk" readonly style="background: rgba(255,255,255,0.02); cursor: not-allowed; color: #aaa;">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit" id="btnPaySubmit">Enter Now</button>
+            </form>
+
+            <form id="loginForm" style="display: none;">
+                <h2>Login to View Status</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email Address (Username)</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your registered email">
+                </div>
+                <div class="form-group">
+                    <label for="loginMobile">Mobile Number (Password)</label>
+                    <input type="tel" id="loginMobile" required placeholder="Enter your registered mobile number">
+                </div>
+                <p id="userLoginError"
+                    style="color: var(--danger); font-size: 14px; margin-bottom: 15px; display: none;">Account not
+                    found. Please check your credentials.</p>
+                <button type="submit" class="btn-login">Login to Profile</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Processing Payment</h2>
+            <p id="modalDesc">Please do not refresh the page.</p>
+            <div class="loader" id="paymentLoader"></div>
+            <button class="btn-submit" id="closeModalBtn" style="display: none; margin-top: 20px;">Go to
+                Profile</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Particle Generator -->
+    <script>
+        (function () {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            const count = 25;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (8 + Math.random() * 12) + 's';
+                p.style.animationDelay = (Math.random() * 10) + 's';
+                p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+                container.appendChild(p);
+            }
+        })();
+    </script>
+</body>
+
+</html>

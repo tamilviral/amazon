@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - iPhone 17 Promo</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Ama<span>zon</span> Promo</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <button onclick="userLogout()" class="btn btn-danger" style="padding: 6px 12px; font-size: 14px; margin-left: 15px;">Logout</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="card" id="profileContent">
+            <h2>My Profile</h2>
+            <p>Loading your details...</p>
+        </section>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Load profile data on page load
+        document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+</html>
