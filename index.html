@@ -719,71 +719,7 @@
         </div>
 
         <!-- Form Section -->
-        <section class="form-section">
-            <div class="tab-bar">
-                <button id="tabRegister" class="tab-btn active" onclick="switchTab('register')">New Entry</button>
-                <button id="tabLogin" class="tab-btn" onclick="switchTab('login')">Check Status</button>
-            </div>
 
-            <div id="lockedFormMessage"
-                style="text-align: center; padding: 40px 20px; border: 2px dashed rgba(255,153,0,0.4); border-radius: 12px; margin-bottom: 20px; background: rgba(255,153,0,0.05);">
-                <span style="font-size: 40px; display: block; margin-bottom: 15px;">🎰</span>
-                <h3 style="color: #fff; margin-bottom: 10px;">Form is Locked!</h3>
-                <p style="color: rgba(255,255,255,0.7); font-size: 15px;">Spin the lucky wheel above to win the
-                    opportunity to enter this lucky draw.</p>
-            </div>
-
-            <form id="entryForm" style="display: none;">
-                <h2>Enter Your Details</h2>
-                <div id="limitBanner" style="display: none; margin-bottom: 20px; font-weight: bold;">
-                    Hurry! Only <span id="spotsLeft">100</span> spots remaining!
-                </div>
-
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" required placeholder="John Doe">
-                </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" required placeholder="john@example.com">
-                </div>
-                <div class="form-group">
-                    <label for="mobile">Mobile Number</label>
-                    <input type="tel" id="mobile" required placeholder="10-digit mobile number" pattern="[0-9]{10}">
-                </div>
-                <div class="form-group">
-                    <label for="pincode">Pincode</label>
-                    <input type="text" id="pincode" required placeholder="Enter 6-digit Pincode" pattern="[0-9]{6}" maxlength="6">
-                </div>
-                <div class="form-group" style="display: flex; gap: 15px; margin-bottom: 20px;">
-                    <div style="flex: 1;">
-                        <label for="district">District</label>
-                        <input type="text" id="district" required placeholder="District" readonly style="background: rgba(255,255,255,0.02); cursor: not-allowed; color: #aaa;">
-                    </div>
-                    <div style="flex: 1;">
-                        <label for="taluk">Taluk</label>
-                        <input type="text" id="taluk" required placeholder="Taluk" readonly style="background: rgba(255,255,255,0.02); cursor: not-allowed; color: #aaa;">
-                    </div>
-                </div>
-                <button type="submit" class="btn-submit" id="btnPaySubmit">Enter Now</button>
-            </form>
-
-            <form id="loginForm" style="display: none;">
-                <h2>Login to View Status</h2>
-                <div class="form-group">
-                    <label for="loginEmail">Email Address (Username)</label>
-                    <input type="email" id="loginEmail" required placeholder="Enter your registered email">
-                </div>
-                <div class="form-group">
-                    <label for="loginMobile">Mobile Number (Password)</label>
-                    <input type="tel" id="loginMobile" required placeholder="Enter your registered mobile number">
-                </div>
-                <p id="userLoginError"
-                    style="color: var(--danger); font-size: 14px; margin-bottom: 15px; display: none;">Account not
-                    found. Please check your credentials.</p>
-                <button type="submit" class="btn-login">Login to Profile</button>
-            </form>
-        </section>
     </div>
 
     <!-- Payment Modal -->

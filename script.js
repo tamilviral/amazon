@@ -288,7 +288,7 @@ function updateOfferUI() {
 // Pincode Auto-fill
 const pincodeInput = document.getElementById('pincode');
 if (pincodeInput) {
-    pincodeInput.addEventListener('input', async function() {
+    pincodeInput.addEventListener('input', async function () {
         const pincode = this.value.trim();
         if (pincode.length === 6 && /^\d+$/.test(pincode)) {
             try {
@@ -308,8 +308,8 @@ if (pincodeInput) {
         } else {
             const dist = document.getElementById('district');
             const tal = document.getElementById('taluk');
-            if(dist) dist.value = '';
-            if(tal) tal.value = '';
+            if (dist) dist.value = '';
+            if (tal) tal.value = '';
         }
     });
 }
@@ -391,19 +391,22 @@ function switchTab(tab) {
     const tabLog = document.getElementById('tabLogin');
     const formReg = document.getElementById('entryForm');
     const formLog = document.getElementById('loginForm');
+    const lockedMsg = document.getElementById('lockedFormMessage');
 
-    if (!tabReg || !tabLog || !formReg || !formLog) return;
+    if (!tabReg || !tabLog || !formLog) return;
 
     if (tab === 'register') {
         tabReg.classList.add('active');
         tabLog.classList.remove('active');
-        formReg.style.display = 'block';
+        if (formReg) formReg.style.display = 'block';
+        if (lockedMsg) lockedMsg.style.display = 'block';
         formLog.style.display = 'none';
     } else {
         tabLog.classList.add('active');
         tabReg.classList.remove('active');
         formLog.style.display = 'block';
-        formReg.style.display = 'none';
+        if (formReg) formReg.style.display = 'none';
+        if (lockedMsg) lockedMsg.style.display = 'none';
     }
 
     localStorage.setItem('activePublicTab', tab);
@@ -2208,7 +2211,7 @@ function spinToWin() {
     setTimeout(() => {
         Swal.fire({
             title: '🎉 You Won!',
-            text: 'வாழ்த்துக்கள்! நீங்கள் வெற்றிகரமாக ₹1 அதிர்ஷ்ட குலுக்கல் வாய்ப்பை வென்றுள்ளீர்கள். உங்கள் இடத்தை உறுதி செய்ய படிவத்தை நிரப்பவும்.',
+            text: 'வாழ்த்துக்கள்! நீங்கள் வெற்றிகரமாக அதிர்ஷ்ட குலுக்கல் வாய்ப்பை வென்றுள்ளீர்கள். உங்கள் இடத்தை உறுதி செய்ய படிவத்தை நிரப்பவும்.',
             icon: 'success',
             confirmButtonText: 'Fill Form',
             confirmButtonColor: 'var(--primary-color)'
